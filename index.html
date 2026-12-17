@@ -57,10 +57,8 @@ body{background:#f5f6ec}
 .language-strip{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:12px;padding:7px 12px;margin:0 auto 10px;width:max-content;max-width:100%;border:1px solid #d8dfc9;border-radius:999px;background:#ffffffc9;color:var(--g);font-size:12px;font-weight:800;box-shadow:0 4px 12px #163b2012}
 .lang-switch{display:flex;gap:4px;background:#eaf0e5;border:1px solid #dce5d9;padding:3px;border-radius:999px}.lang-btn{border:0;background:transparent;color:var(--g);font:700 12px "DM Sans",Arial,sans-serif;padding:7px 13px;border-radius:999px;cursor:pointer}.lang-btn.active{background:linear-gradient(145deg,#1c6541,#0d3828);color:#fff;box-shadow:inset 0 2px 3px #ffffff55,0 3px 7px #0d382855}
 .business-card-inner{position:relative;z-index:1;width:min(560px,100%);margin:0 auto;border:1px solid #d8c98c;border-radius:26px;overflow:hidden;background:#ffffffdc;box-shadow:0 18px 45px #143a2530, inset 0 1px 0 #fff}
-.card-photo{height:clamp(220px,34svh,330px);position:relative;overflow:hidden;background:linear-gradient(135deg,#cfe2bf,#f5f2df)}
-.card-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#153b2010 45%,#103b2b66 100%)}
-.card-photo .photo{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block;border:0;border-radius:0;box-shadow:none}
-.photo-caption{position:absolute;z-index:1;left:14px;right:14px;bottom:10px;display:flex;justify-content:space-between;opacity:.78;font-size:21px;filter:drop-shadow(0 2px 4px #102d1d)}
+.card-photo{height:auto;position:relative;overflow:hidden;background:#f5f6ec}
+.card-photo .photo{width:100%;height:auto;object-fit:contain;display:block;border:0;border-radius:0;box-shadow:none}
 .card-identity{text-align:center;padding:12px 18px 17px;color:var(--g)}
 .brandline{font:800 clamp(22px,5vw,31px) "Playfair Display",serif;letter-spacing:.12em}.brandline span{color:#c5a34d}.askline{font-size:10px;font-weight:900;letter-spacing:.22em;color:#438052;margin-top:1px}
 .card-identity h1{font:800 clamp(30px,7vw,43px)/1.05 "Playfair Display",serif;margin:9px 0 5px;color:#103b2b}
@@ -75,8 +73,8 @@ body{background:#f5f6ec}
 .explore-cta b{font-size:17px}
 /* keep the rest of the knowledge centre below the first-screen card */
 .heroGrid,.heroCopy,.photoWrap{display:none}
-@media(max-width:430px){.business-card{padding:8px 10px 16px}.language-strip{margin-bottom:7px;padding:6px 10px}.card-photo{height:clamp(205px,31svh,270px)}.card-identity{padding:10px 12px 14px}.card-actions{gap:6px}.emboss-btn{font-size:11px;min-height:41px}.card-contact{font-size:11px;gap:6px}}
-@media(min-width:700px){.business-card{padding-top:18px}.business-card-inner{display:grid;grid-template-columns:.92fr 1.08fr;align-items:stretch}.card-photo{height:100%;min-height:520px}.card-identity{align-self:center;padding:28px}.photo-caption{font-size:25px}}
+@media(max-width:430px){.business-card{padding:8px 10px 16px}.language-strip{margin-bottom:7px;padding:6px 10px}.card-identity{padding:10px 12px 14px}.card-actions{gap:6px}.emboss-btn{font-size:11px;min-height:41px}.card-contact{font-size:11px;gap:6px}}
+@media(min-width:700px){.business-card{padding-top:18px}.business-card-inner{width:min(740px,100%);display:grid;grid-template-columns:.95fr 1.05fr;align-items:center}.card-photo{height:auto}.card-identity{align-self:center;padding:28px}}
 
 </style></head><body>
 <div class="top" data-en="WELLNESS · NUTRITION · FITNESS · HEALTHY LIVING" data-hi="स्वास्थ्य · पोषण · व्यायाम · स्वस्थ जीवनशैली">WELLNESS · NUTRITION · FITNESS · HEALTHY LIVING</div>
@@ -87,7 +85,7 @@ body{background:#f5f6ec}
  <div class="wellness-watermarks" aria-hidden="true"><span>🌿</span><span>🏋️</span><span>🥗</span><span>💧</span><span>🧘</span><span>🍎</span></div>
  <div class="language-strip"><span data-en="Choose your language" data-hi="अपनी भाषा चुनें">Choose your language</span><div class="lang-switch"><button class="lang-btn active" data-lang="en" type="button">English</button><button class="lang-btn" data-lang="hi" type="button">हिंदी</button></div></div>
  <div class="business-card-inner">
-  <div class="card-photo"><img alt="Lokesh Sen" class="photo" decoding="async" fetchpriority="high" loading="eager" src="assets/lokesh-sen.jpg"/><div class="photo-caption"><span>🌿</span><span>🏋️</span><span>🥗</span><span>💧</span><span>🧘</span></div></div>
+  <div class="card-photo"><img alt="SUMITRAYA – ASK TO FIT | Lokesh Sen" class="photo" decoding="async" fetchpriority="high" loading="eager" src="assets/lokesh-sen.jpg"/></div>
   <div class="card-identity"><div class="brandline">SUMITRAYA <span>✦</span></div><div class="askline">ASK TO FIT · BY LOKESH</div>
    <h1><span data-en="Lokesh Sen" data-hi="लोकेश सेन">Lokesh Sen</span></h1>
    <div class="coach-title" data-en="Independent Wellness Coach" data-hi="स्वतंत्र स्वास्थ्य एवं वेलनेस मार्गदर्शक">Independent Wellness Coach</div>
