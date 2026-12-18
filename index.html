@@ -99,16 +99,12 @@ body{background:#f5f6ec}
 .explore-language-row .explore-cta{margin:0;flex:1;max-width:250px;padding:11px 13px;font-size:13px}
 .compact-language{padding:2px;gap:2px;flex-shrink:0;background:#f4f1e5;border-color:#d8c98c}
 .compact-language .lang-btn{font-size:10px;padding:8px 9px;white-space:nowrap}
-.qr-after-card{padding:10px 12px 20px;background:#f5f6ec;display:flex;justify-content:center}
-.qr-after-card .qr{width:100%;max-width:230px;padding:12px;background:#fff;border:1px solid #e5dfc9;border-radius:18px;box-shadow:0 8px 22px #143a2512}
-.qr-after-card .qr img{display:block;margin:auto}
-.qr-after-card .qr small{font-weight:700;color:#49634f}
 /* Refined wellness accents: subtle, balanced symbols at photo edges. */
 .wellness-watermarks{position:absolute;inset:0;display:block;opacity:1;filter:none;z-index:2;pointer-events:none}
 .wellness-watermarks span{position:absolute;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(250,248,240,.9);border:1px solid rgba(217,185,101,.72);color:#185b3d;font-size:20px;font-weight:700;box-shadow:0 5px 16px rgba(13,56,40,.16);backdrop-filter:blur(5px);animation:gentleFloat 6s ease-in-out infinite}
 .wellness-watermarks .wm-leaf{top:7%;left:6%}.wellness-watermarks .wm-move{top:12%;right:6%;animation-delay:-2s}.wellness-watermarks .wm-balance{bottom:8%;right:7%;animation-delay:-4s}
 @keyframes gentleFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@media(max-width:430px){.wellness-watermarks span{width:30px;height:30px;font-size:16px}.qr-after-card{padding-top:5px}}
+@media(max-width:430px){.wellness-watermarks span{width:30px;height:30px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){.wellness-watermarks span{animation:none}}
 
 /* Strict single-language display: hide the alternate-language content completely. */
@@ -139,7 +135,11 @@ html[data-language="en"] .hindi-only-inline { display:none !important; }
 .photo-caption span:nth-child(2),.photo-caption span:nth-child(4){width:4px;height:4px;background:#d7b967}
 .photo-caption:before,.photo-caption:after{content:"";height:1px;flex:1;max-width:70px;background:linear-gradient(90deg,transparent,#c4a44d)}
 .photo-caption:after{background:linear-gradient(90deg,#c4a44d,transparent)}
-.sumitraya-logo{image-rendering:auto;filter:drop-shadow(0 1px 1px rgba(88,61,12,.12))}
+.sumitraya-logo{display:block;width:clamp(118px,14vw,158px);height:auto;max-height:126px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 1px 0 rgba(255,239,173,.55)) drop-shadow(0 2px 2px rgba(72,48,7,.28));}
+.brandline .sumitraya-logo{width:clamp(118px,14vw,158px);max-height:126px;margin:0 auto 2px}
+.badgeBox .sumitraya-logo{width:clamp(130px,16vw,175px);max-height:140px;margin:0 auto 12px}
+.footbrand .sumitraya-logo{width:112px;max-height:90px;margin:0 auto 8px}
+@media(max-width:480px){.brandline .sumitraya-logo{width:122px;max-height:98px}.badgeBox .sumitraya-logo{width:140px;max-height:112px}.footbrand .sumitraya-logo{width:105px;max-height:84px}}
 </style></head><body>
 <main>
 <section class="hero business-card" id="home">
@@ -165,7 +165,7 @@ html[data-language="en"] .hindi-only-inline { display:none !important; }
   </div>
  </div>
 </section>
-<section class="qr-after-card"><div class="qr" id="heroQr"><img alt="QR code linking to the SUMITRAYA website" id="qr" src="assets/sumitraya-website-qr.png"/><small data-en="Scan to explore the wellness centre" data-hi="वेलनेस सेंटर देखने के लिए स्कैन करें">Scan to explore the wellness centre</small><a class="micro" download="SUMITRAYA-ASK-TO-FIT-Website-QR.png" href="assets/sumitraya-website-qr.png" id="downloadQr">Download QR code</a></div></section>
+
 
 <section class="section directory" id="explore" style="background:#fffdf7;padding-top:48px;padding-bottom:54px"><div class="wrap"><div class="head"><div class="kicker" data-en="EXPLORE AT YOUR OWN PACE" data-hi="अपनी रुचि के अनुसार जानकारी चुनें">EXPLORE AT YOUR OWN PACE</div><h2 data-en="What would you like to explore?" data-hi="आप किस विषय के बारे में जानना चाहेंगे?">What would you like to explore?</h2><p data-en="Choose any topic below. Each button takes you directly to that section—no need to read everything in one long scroll." data-hi="नीचे अपनी पसंद का विषय चुनें। हर बटन आपको सीधे उसी भाग तक ले जाएगा—पूरी वेबसाइट एक साथ पढ़ने की जरूरत नहीं।">Choose any topic below. Each button takes you directly to that section—no need to read everything in one long scroll.</p></div><div class="directory-grid">
 <a class="directory-card" href="#needs"><span>🎯</span><div><b data-en="Who We Help" data-hi="हम किनकी सहायता करते हैं">Who We Help</b><small data-en="Guidance for different ages, life stages and wellness needs." data-hi="अलग-अलग उम्र, जीवन के पड़ाव और स्वास्थ्य संबंधी जरूरतों की जानकारी।">Guidance for different ages, life stages and wellness needs.</small></div><i>↗</i></a>
