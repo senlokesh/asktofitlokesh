@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
+<html lang="en" data-language="en"><head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#0d3828" name="theme-color"/>
 <meta content="SUMITRAYA – ASK TO FIT by Lokesh. Wellness and healthy living guidance. Explore bilingual wellness knowledge, practical tools and personal wellness guidance." name="description"/>
@@ -114,6 +114,22 @@ body{background:#f5f6ec}
 @keyframes gentleFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(4deg)}}
 @media(max-width:430px){.explore-language-row{gap:6px}.explore-language-row .explore-cta{font-size:12px;padding:10px 8px}.compact-language .lang-btn{padding:7px 8px;font-size:10px}.qr-after-card{padding-top:5px}.wellness-watermarks span{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.wellness-watermarks span{animation:none}}
+
+/* Strict single-language display: hide the alternate-language content completely. */
+html[data-language="en"] #nutrition-hi,
+html[data-language="en"] #metrics-hi,
+html[data-language="en"] #wm-hi,
+html[data-language="en"] #longevity-hi,
+html[data-language="en"] .hindi-only { display:none !important; }
+html[data-language="hi"] #nutrition-en,
+html[data-language="hi"] #metrics-en,
+html[data-language="hi"] #wm-en,
+html[data-language="hi"] .english-only { display:none !important; }
+html[data-language="hi"] .english-only-inline { display:none !important; }
+html[data-language="en"] .hindi-only-inline { display:none !important; }
+/* The language is selected only once, beside Explore Wellness. */
+.language-strip, .language-choice-links, .section-language-links { display:none !important; }
+
 </style></head><body>
 <main>
 <section class="hero business-card" id="home">
@@ -169,7 +185,7 @@ body{background:#f5f6ec}
 <h2>Nutrition: What Does Your Body Need?</h2>
 <p>Your body needs a range of nutrients—not one “superfood” or one supplement. Nutrients support growth, tissue repair, energy, immunity, bones, muscles, brain function and everyday body processes.</p>
 </div>
-<div class="actions" style="justify-content:center"><a class="btn outline" href="#nutrition-en">English</a><a class="btn outline" href="#nutrition-hi">हिंदी</a></div>
+
 <div id="nutrition-en">
 <div class="kicker">The six essential nutrient groups</div>
 <div aria-label="Illustration of a balanced plate with vegetables, grains and protein foods, plus fruit and water" class="metric-visual" role="img" style="height:auto;min-height:190px;padding:12px">
@@ -371,7 +387,7 @@ body{background:#f5f6ec}
 </div>
 <div class="actions" style="justify-content:center">
 <a class="btn outline" href="#metrics-en">English</a>
-<a class="btn outline" href="#metrics-hi">हिंदी</a>
+
 </div>
 <div id="metrics-en" style="max-width:980px;margin:25px auto">
 <div class="kicker">English explanation</div>
@@ -400,7 +416,7 @@ body{background:#f5f6ec}
 </div>
 </section>
 <section class="section" id="weight-management-details" style="background:#fff">
-<div class="wrap">\n  <div class="actions" style="justify-content:center"><a class="btn outline" href="#wm-en">English</a><a class="btn outline" href="#wm-hi">हिंदी</a></div>
+<div class="wrap">
 <div class="head" id="wm-en">
 <div class="kicker">Awareness · Prevention · Support</div>
 <h2>Weight Management: Understanding Obesity</h2>
@@ -443,7 +459,7 @@ body{background:#f5f6ec}
 </div>
 </section>
 <section class="section" id="wellness-tools" style="background:#fff">
-<div class="wrap"><div class="head"><div class="kicker">Interactive wellness studio · सभी आयु वर्ग</div><h2>Explore Your Wellness Tools</h2><p>Simple educational tools to help you understand everyday habits. These are not diagnostic tools or personalised medical prescriptions.</p><p class="tiny">English and Hindi learning content is included throughout the knowledge centre. / ज्ञान सामग्री अंग्रेज़ी और हिंदी दोनों में उपलब्ध है।</p></div>
+<div class="wrap"><div class="head"><div class="kicker">Interactive wellness studio · सभी आयु वर्ग</div><h2>Explore Your Wellness Tools</h2><p>Simple educational tools to help you understand everyday habits. These are not diagnostic tools or personalised medical prescriptions.</p><p class="tiny">Explore practical wellness topics and tools in one place.</p></div>
 <div class="toolgrid">
 <article class="toolcard"><h3>BMI calculator · BMI कैलकुलेटर</h3><p>For adults aged 20 and above only. BMI is a screening measure, not a diagnosis.</p><div class="fieldrow"><label>Height (cm)<input id="bmiHeight" inputmode="decimal" max="250" min="80" placeholder="e.g. 170" type="number"/></label><label>Weight (kg)<input id="bmiWeight" inputmode="decimal" max="350" min="10" placeholder="e.g. 70" type="number"/></label></div><button class="btn primary" id="calcBmi" type="button">Calculate BMI</button><p aria-live="polite" class="toolresult" id="bmiResult">Enter your height and weight.</p><p class="tiny">For children and teens, BMI must be interpreted using age- and sex-specific growth charts by an appropriate professional. BMI does not distinguish fat from muscle.</p></article>
 <article class="toolcard"><h3>Daily hydration reflection · पानी की आदत</h3><p>Track your drinks as a habit prompt—not a fixed fluid prescription. Needs vary with age, climate, activity, pregnancy and health conditions.</p><div class="fieldrow"><label>Glasses today<input id="waterCount" max="40" min="0" type="number" value="0"/></label><label>Glass size (ml)<input id="glassSize" max="1000" min="50" type="number" value="250"/></label></div><button class="btn primary" id="calcWater" type="button">Show my logged amount</button><p aria-live="polite" class="toolresult" id="waterResult">Log your drinks to see the total.</p><p class="tiny">If you have been advised to restrict fluids, follow your clinician’s instructions.</p></article>
@@ -514,8 +530,8 @@ function setSiteLanguage(lang){
 }
 document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setSiteLanguage(b.dataset.lang)));
 (function(){
-  let saved = 'en';
-  try { saved = localStorage.getItem('sumitraya_language') || 'en'; } catch(e) {}
-  setSiteLanguage(saved);
+  // Always start in English on a fresh page load; language changes apply to this visit only.
+  try { localStorage.setItem('sumitraya_language', 'en'); } catch(e) {}
+  setSiteLanguage('en');
 })();
 </script></body></html>
