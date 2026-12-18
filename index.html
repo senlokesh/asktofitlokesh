@@ -3,24 +3,20 @@
 <html lang="en" data-language="en"><head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#0d3828" name="theme-color"/>
-<meta content="SUMITRAYA – ASK TO FIT by Lokesh. Wellness and healthy living guidance. Explore bilingual wellness knowledge, practical tools and personal wellness guidance." name="description"/>
-
+<meta content="SUMITRAYA – ASK TO FIT by Lokesh" name="title"/>
 <meta property="og:type" content="website"/>
-<meta property="og:site_name" content="SUMITRAYA – ASK TO FIT"/>
-<meta property="og:title" content="SUMITRAYA – ASK TO FIT by Lokesh Sen"/>
-<meta property="og:description" content="Explore a wellness knowledge centre for nutrition, healthy weight management, fitness, everyday wellbeing and healthy ageing. Your Wellness. Your Journey."/>
+<meta property="og:title" content="SUMITRAYA – ASK TO FIT | Lokesh Sen"/>
 <meta property="og:url" content="https://asktofitlokesh.vercel.app/"/>
-<meta property="og:image" content="https://asktofitlokesh.vercel.app/assets/sumitraya-social-preview.jpg"/>
-<meta property="og:image:secure_url" content="https://asktofitlokesh.vercel.app/assets/sumitraya-social-preview.jpg"/>
+<meta property="og:image" content="https://asktofitlokesh.vercel.app/assets/sumitraya-card-preview.jpg"/>
+<meta property="og:image:secure_url" content="https://asktofitlokesh.vercel.app/assets/sumitraya-card-preview.jpg"/>
 <meta property="og:image:type" content="image/jpeg"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="SUMITRAYA – ASK TO FIT by Lokesh Sen"/>
-<meta name="twitter:description" content="Your Wellness. Your Journey. Explore nutrition, fitness and practical wellness knowledge."/>
-<meta name="twitter:image" content="https://asktofitlokesh.vercel.app/assets/sumitraya-social-preview.jpg"/>
+<meta name="twitter:title" content="SUMITRAYA – ASK TO FIT | Lokesh Sen"/>
+<meta name="twitter:image" content="https://asktofitlokesh.vercel.app/assets/sumitraya-card-preview.jpg"/>
 <link rel="canonical" href="https://asktofitlokesh.vercel.app/"/>
-<title>SUMITRAYA – ASK TO FIT | Lokesh Sen · Independent Wellness Coach</title>
+<title>SUMITRAYA – ASK TO FIT | Lokesh Sen</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Playfair+Display:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
 <style>
@@ -484,7 +480,7 @@ html[data-language="en"] .hindi-only-inline { display:none !important; }
 const liveUrl=window.location.href.split('#')[0], qr=document.getElementById('qr');
 if(window.QRCode){qr.style.display='none';const box=document.createElement('div');box.id='qrBox';document.querySelector('.qr').insertBefore(box,document.querySelector('.qr small'));new QRCode(box,{text:liveUrl,width:148,height:148,colorDark:'#0d3828',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H});setTimeout(()=>{const c=box.querySelector('canvas'),i=box.querySelector('img'),data=c?c.toDataURL('image/png'):(i?i.src:'');if(data)document.getElementById('downloadQr').href=data},400)}
 document.getElementById('saveContact').onclick=()=>{const v=['BEGIN:VCARD','VERSION:3.0','FN:Lokesh Sen','ORG:SUMITRAYA - ASK TO FIT','TITLE:Wellness Coach','TEL;TYPE=CELL:+919166155191','EMAIL:Sugar.stuf@gmail.com','URL:https://asktofitlokesh.vercel.app/','NOTE:Independent Wellness Coach','END:VCARD'].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard'}));a.download='Lokesh-Sen.vcf';a.click();URL.revokeObjectURL(a.href)};
-document.getElementById('sharePage').onclick=async()=>{const d={title:'SUMITRAYA | ASK TO FIT by Lokesh',text:'Connect with Lokesh Sen for a free introductory wellness consultation.',url:liveUrl};if(navigator.share){try{await navigator.share(d)}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(liveUrl);alert('Website link copied.')}else prompt('Copy website link:',liveUrl)};
+document.getElementById('sharePage').onclick=async()=>{const d={title:'SUMITRAYA – ASK TO FIT | Lokesh Sen',url:liveUrl};if(navigator.share){try{await navigator.share(d)}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(liveUrl);alert('Website link copied.')}else prompt('Copy website link:',liveUrl)};
 document.getElementById('year').textContent=new Date().getFullYear();
 
 // Interactive wellness tools: calculations happen in-browser; no server submission.
