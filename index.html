@@ -492,16 +492,30 @@ const noteSaved=localStorage.getItem('sumitraya_note');if(noteSaved){try{$('prog
 
 
 
-// Single language control: translate the complete page once, avoiding native + Google double translation.
+// Native bilingual switch: no Google Translate widget, branding, or external translation dependency.
 function setSiteLanguage(lang){
-  const isHindi=lang==='hi';
-  document.documentElement.dataset.language=lang;
-  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.dataset.lang===lang));
-  try{localStorage.setItem('sumitraya_language',lang)}catch(e){}
-  const apply=()=>{const combo=document.querySelector('.goog-te-combo');if(combo){combo.value=isHindi?'hi':'en';combo.dispatchEvent(new Event('change'));document.documentElement.lang=isHindi?'hi':'en';}};
-  apply(); setTimeout(apply,250); setTimeout(apply,850);
+  const chosen = lang === 'hi' ? 'hi' : 'en';
+  document.documentElement.lang = chosen;
+  document.documentElement.dataset.language = chosen;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === chosen));
+  document.querySelectorAll('[data-en][data-hi]').forEach(el => {
+    const value = el.getAttribute(chosen === 'hi' ? 'data-hi' : 'data-en');
+    if (value !== null) {
+      if (el.matches('input,textarea')) el.placeholder = value;
+      else if (el.matches('input[type="button"],input[type="submit"]')) el.value = value;
+      else if (!el.children.length) el.textContent = value;
+      else {
+        const textNodes = [...el.childNodes].filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+        if (textNodes.length === 1) textNodes[0].textContent = ' ' + value + ' ';
+      }
+    }
+  });
+  try { localStorage.setItem('sumitraya_language', chosen); } catch(e) {}
 }
-document.querySelectorAll('.lang-btn').forEach(b=>b.addEventListener('click',()=>setSiteLanguage(b.dataset.lang)));
-(function(){const saved=(()=>{try{return localStorage.getItem('sumitraya_language')}catch(e){return null}})()||'en';window.__sumitrayaInitialLanguage=saved;})();
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',autoDisplay:false},'google_translate_element');const lang=window.__sumitrayaInitialLanguage||'en';setTimeout(()=>setSiteLanguage(lang),900)}
-</script><div id="google_translate_element" style="display:none"></div><script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script></body></html>
+document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => setSiteLanguage(b.dataset.lang)));
+(function(){
+  let saved = 'en';
+  try { saved = localStorage.getItem('sumitraya_language') || 'en'; } catch(e) {}
+  setSiteLanguage(saved);
+})();
+</script></body></html>
