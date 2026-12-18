@@ -18,3 +18,6 @@ Disclaimer: general education only; not medical advice, diagnosis or treatment. 
 
 SOCIAL LINK PREVIEW:
 Open Graph and Twitter Card metadata are configured to use assets/sumitraya-social-preview.jpg. Deploy the complete folder to https://asktofit.vercel.app. Social platforms may cache previews; use their link debugger/refresh tools if an old preview remains.
+\nFRONT CARD ACTIONS UPDATE:\nThe first mobile profile screen now includes embossed 3D Share Card and Save Card buttons. Instagram uses its gradient brand colours; Facebook uses blue. The lower duplicate Share/Save buttons have been removed. Save Card downloads a vCard for Lokesh Sen with phone and email.\n
+
+Premium action-button refresh (18 Dec 2026): unified calm forest-green / warm ivory / muted-gold palette; tactile raised tiles with hover/press states; two-column mobile-friendly layout; phone number, WhatsApp purpose, Instagram handle and Facebook action shown directly on the tiles; Share This Card and Save Contact have explanatory subtitles; subtitles switch with English/Hindi language mode.
